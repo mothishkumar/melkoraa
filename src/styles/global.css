@@ -1,0 +1,353 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import './sections.css';
+@import './components.css';
+
+:root {
+  --bg-primary: #090a0c;
+  --bg-secondary: #111317;
+  --bg-card: #171a20;
+  --text-primary: #f5f5f2;
+  --text-secondary: #969ba5;
+  --accent-gold: #c6a16b;
+  --border: #282c34;
+
+  --font-heading: 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --bs-body-bg: var(--bg-primary);
+  --bs-body-color: var(--text-primary);
+  --bs-border-color: var(--border);
+  --bs-font-sans-serif: var(--font-body);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Layout helpers ---------- */
+
+.container-melk {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.section {
+  padding-block: 96px;
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: 64px;
+  }
+}
+
+.section-alt {
+  background: var(--bg-secondary);
+  border-block: 1px solid var(--border);
+}
+
+/* ---------- Typography utilities ---------- */
+
+.eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 16px;
+}
+
+.display-1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.display-2 {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.14;
+}
+
+.display-3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+}
+
+.text-secondary-melk {
+  color: var(--text-secondary);
+}
+
+.text-accent {
+  color: var(--accent-gold);
+}
+
+.lead-melk {
+  font-size: 1.0625rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-melk {
+  --btn-bg: var(--accent-gold);
+  --btn-fg: #090a0c;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  padding: 14px 28px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-melk:hover {
+  transform: translateY(-2px);
+}
+
+.btn-melk-primary {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.btn-melk-primary:hover {
+  background: #d4b27f;
+  box-shadow: 0 8px 24px rgba(198, 161, 107, 0.25);
+}
+
+.btn-melk-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.btn-melk-outline:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.btn-melk:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Cards ---------- */
+
+.card-melk {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px;
+  height: 100%;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card-melk:hover {
+  transform: translateY(-4px);
+  border-color: rgba(198, 161, 107, 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: rgba(198, 161, 107, 0.1);
+  border: 1px solid rgba(198, 161, 107, 0.25);
+  color: var(--accent-gold);
+  margin-bottom: 20px;
+}
+
+/* ---------- Chips / tags ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.chip:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-gold);
+}
+
+/* ---------- Forms ---------- */
+
+.form-label-melk {
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.form-control-melk,
+.form-select-melk {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  padding: 12px 16px;
+  font-size: 0.9375rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control-melk::placeholder {
+  color: #5b606b;
+}
+
+.form-control-melk:focus,
+.form-select-melk:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(198, 161, 107, 0.15);
+}
+
+.form-control-melk.is-invalid,
+.form-select-melk.is-invalid {
+  border-color: #e5484d;
+}
+
+.invalid-feedback-melk {
+  display: block;
+  color: #e5484d;
+  font-size: 0.8125rem;
+  margin-top: 6px;
+}
+
+select.form-select-melk option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* ---------- Reveal on scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Misc ---------- */
+
+.divider-melk {
+  height: 1px;
+  background: var(--border);
+  border: 0;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(198, 161, 107, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(198, 161, 107, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.status-concept {
+  color: #f0b429;
+  background: rgba(240, 180, 41, 0.1);
+  border: 1px solid rgba(240, 180, 41, 0.3);
+}
+
+.status-demo {
+  color: #5bb98b;
+  background: rgba(91, 185, 139, 0.1);
+  border: 1px solid rgba(91, 185, 139, 0.3);
+}
