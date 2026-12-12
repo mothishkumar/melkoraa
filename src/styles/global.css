@@ -340,14 +340,19 @@ select.form-select-melk option {
   border-radius: 999px;
 }
 
-.status-concept {
+.status-dev {
   color: #f0b429;
   background: rgba(240, 180, 41, 0.1);
   border: 1px solid rgba(240, 180, 41, 0.3);
 }
 
-.status-demo {
+.status-live {
   color: #5bb98b;
   background: rgba(91, 185, 139, 0.1);
   border: 1px solid rgba(91, 185, 139, 0.3);
+}
+
+/* Keep anchor targets clear of the fixed header */
+[id] {
+  scroll-margin-top: 96px;
 }

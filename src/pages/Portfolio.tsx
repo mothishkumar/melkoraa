@@ -5,13 +5,7 @@ import Reveal from '@/components/Reveal';
 import ProjectCard from '@/components/projects/ProjectCard';
 import { projects } from '@/data/content';
 
-const filterCategories = [
-  'All',
-  'Web Applications',
-  'E-commerce',
-  'Enterprise Solutions',
-  'Analytics',
-] as const;
+const filterCategories = ['All', 'Business Platforms', 'Web Applications'] as const;
 
 type Filter = (typeof filterCategories)[number];
 
@@ -30,7 +24,7 @@ export default function Portfolio() {
     <>
       <Seo
         title="Our Work — MELKORAA"
-        description="Selected concept and demonstration projects from MELKORAA: e-commerce, business platforms and analytics applications."
+        description="Products and platforms built by MELKORAA, including MELKORAA FLOW, a business operations platform in development."
       />
 
       <section className="page-hero">
@@ -41,8 +35,8 @@ export default function Portfolio() {
               Selected Work. Real Engineering.
             </h1>
             <p className="lead-melk mb-0" style={{ maxWidth: 660 }}>
-              Concept and demonstration projects that show how we approach design,
-              architecture and delivery. Each case study states its status plainly.
+              Products and platforms built by MELKORAA. Each one states its status
+              plainly — live or in development.
             </p>
           </Reveal>
         </div>
@@ -81,7 +75,7 @@ export default function Portfolio() {
                   <motion.div
                     layout
                     key={project.slug}
-                    className="col-md-6 col-lg-4"
+                    className="col-md-6"
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}

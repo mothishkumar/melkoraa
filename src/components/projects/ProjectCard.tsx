@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { statusClass } from '@/data/content';
 import type { Project } from '@/data/content';
 
 interface ProjectCardProps {
@@ -44,7 +45,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <div className="project-card-body">
         <div className="d-flex justify-content-between align-items-center mb-3">
           <span className="project-id">PROJECT {project.id}</span>
-          <span className="status-badge status-concept">
+          <span
+            className={`status-badge ${statusClass(project.status)}`}
+          >
             {project.status}
           </span>
         </div>

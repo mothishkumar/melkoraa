@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Linkedin } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Reveal from '@/components/Reveal';
 import SectionHeading from '@/components/SectionHeading';
-import { processSteps, whyPoints } from '@/data/content';
+import { founder, processSteps, whyPoints, whatsappLink } from '@/data/content';
+import { WhatsAppIcon } from '@/components/WhatsAppButton';
 
 const principles = [
   {
@@ -28,7 +29,7 @@ export default function About() {
     <>
       <Seo
         title="About — MELKORAA"
-        description="MELKORAA is a software engineering and digital solutions studio. Technical depth, engineering discipline and business-oriented delivery."
+        description="MELKORAA is a software engineering and digital solutions studio founded by K Mothish Kumar. Technical depth, engineering discipline and business-oriented delivery."
       />
 
       <section className="page-hero">
@@ -65,9 +66,8 @@ export default function About() {
                   </p>
                   <p>
                     That realisation reshaped the company. Today MELKORAA is a software
-                    engineering and digital solutions studio. The fashion brand lives on
-                    as a portfolio project — a working example of how we think about
-                    product design, commerce and brand in code.
+                    engineering and digital solutions studio, building custom software,
+                    full-stack applications and digital platforms for growing businesses.
                   </p>
                   <p className="mb-0">
                     We are engineers first. That means we care about how a system is
@@ -102,7 +102,61 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-alt" aria-label="Approach and values">
+      <section className="section section-alt" aria-label="Founder">
+        <div className="container-melk">
+          <div className="row g-5 align-items-center">
+            <div className="col-md-5 col-lg-4">
+              <Reveal>
+                <figure className="founder-photo mb-0">
+                  <img
+                    src={founder.photo}
+                    alt={`${founder.name}, ${founder.role} of MELKORAA`}
+                    width={504}
+                    height={630}
+                    loading="lazy"
+                  />
+                </figure>
+              </Reveal>
+            </div>
+            <div className="col-md-7 col-lg-7 offset-lg-1">
+              <Reveal delay={0.1}>
+                <p className="eyebrow">Meet the Founder</p>
+                <h2 className="display-2 mb-1">{founder.name}</h2>
+                <p className="project-category mb-4">{founder.role}, MELKORAA</p>
+                <div className="d-flex flex-column gap-3 lead-melk mb-4">
+                  {founder.bio.map((paragraph) => (
+                    <p className="mb-0" key={paragraph.slice(0, 24)}>
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+                <div className="d-flex flex-wrap gap-3">
+                  <a
+                    href={founder.linkedin}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="btn-melk btn-melk-outline"
+                  >
+                    <Linkedin size={17} aria-hidden="true" />
+                    LinkedIn
+                  </a>
+                  <a
+                    href={founder.portfolio}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="btn-melk btn-melk-outline"
+                  >
+                    Portfolio
+                    <ArrowUpRight size={17} aria-hidden="true" />
+                  </a>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-label="Approach and values">
         <div className="container-melk">
           <Reveal>
             <SectionHeading
@@ -128,7 +182,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section" aria-label="Process">
+      <section className="section section-alt" aria-label="Process">
         <div className="container-melk">
           <Reveal>
             <SectionHeading
@@ -159,10 +213,21 @@ export default function About() {
               Tell us about the system you need — we will tell you honestly how we would
               build it.
             </p>
-            <Link to="/contact" className="btn-melk btn-melk-primary">
-              Start a Conversation
-              <ArrowRight size={17} aria-hidden="true" />
-            </Link>
+            <div className="d-flex flex-wrap justify-content-center gap-3">
+              <Link to="/contact" className="btn-melk btn-melk-primary">
+                Discuss Your Project
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="btn-melk btn-melk-outline"
+              >
+                <WhatsAppIcon size={18} />
+                Chat on WhatsApp
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>

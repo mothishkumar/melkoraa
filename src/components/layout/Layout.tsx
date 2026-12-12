@@ -1,16 +1,12 @@
-import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ScrollToTop from '@/components/ScrollToTop';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 export default function Layout() {
   const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   return (
     <div className="d-flex flex-column min-vh-100">
@@ -26,6 +22,7 @@ export default function Layout() {
         <Outlet />
       </motion.main>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }

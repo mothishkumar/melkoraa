@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Menu, X } from 'lucide-react';
-import { navItems } from '@/data/content';
+import { ArrowRight, Menu, Phone, X } from 'lucide-react';
+import { navItems, contactPhone, whatsappLink } from '@/data/content';
+import { WhatsAppIcon } from '@/components/WhatsAppButton';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -49,7 +50,7 @@ export default function Navbar() {
             </NavLink>
           ))}
           <Link to="/contact" className="btn-melk btn-melk-primary btn-sm-melk">
-            Start a Project
+            Request a Quote
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </nav>
@@ -92,13 +93,25 @@ export default function Navbar() {
                   </NavLink>
                 </motion.div>
               ))}
-              <Link
-                to="/contact"
-                className="btn-melk btn-melk-primary mt-3 align-self-start"
-              >
-                Start a Project
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              <div className="d-flex flex-wrap gap-2 mt-3">
+                <Link to="/contact" className="btn-melk btn-melk-primary">
+                  Request a Quote
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="btn-melk btn-melk-outline"
+                >
+                  <WhatsAppIcon size={17} />
+                  WhatsApp
+                </a>
+              </div>
+              <a href={contactPhone.href} className="nav-link-melk mt-2 d-inline-flex align-items-center gap-2">
+                <Phone size={16} aria-hidden="true" />
+                {contactPhone.display}
+              </a>
             </div>
           </motion.nav>
         )}
