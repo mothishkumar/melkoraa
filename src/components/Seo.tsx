@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
+import { siteUrl } from '@/data/content';
 
 interface SeoProps {
   title: string;
   description: string;
+  noIndex?: boolean;
 }
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -15,14 +17,29 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
   el.setAttribute('content', content);
 }
 
-export default function Seo({ title, description }: SeoProps) {
+function setCanonical(href: string) {
+  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'canonical');
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
+export default function Seo({ title, description, noIndex = false }: SeoProps) {
   useEffect(() => {
     document.title = title;
+    setMeta('name', 'robots', noIndex ? 'noindex' : 'index, follow');
     setMeta('name', 'description', description);
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
-    setMeta('property', 'og:url', `https://melkoraa.in${window.location.pathname}`);
-  }, [title, description]);
+    const url = `${siteUrl}${window.location.pathname}`;
+    setMeta('property', 'og:url', url);
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', description);
+    setCanonical(url);
+  }, [title, description, noIndex]);
 
   return null;
 }

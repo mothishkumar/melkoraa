@@ -16,7 +16,7 @@ function ContactCta() {
             right technical approach, even before a proposal.
           </p>
           <Link to="/contact" className="btn-melk btn-melk-primary">
-            Start a Project
+            Request a Quote
             <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </Reveal>
@@ -30,7 +30,7 @@ export default function Services() {
     <>
       <Seo
         title="Services — MELKORAA"
-        description="Custom software development, full-stack web development, API and backend engineering, business applications, legacy modernisation and system integration."
+        description="Custom software, full-stack web applications, business management systems, CRM, dashboards, APIs, authentication and SSO, databases, enterprise applications and legacy modernization."
       />
 
       <section className="page-hero">
@@ -41,8 +41,8 @@ export default function Services() {
               Engineering capability, delivered end to end.
             </h1>
             <p className="lead-melk mb-0" style={{ maxWidth: 640 }}>
-              Six core services that cover the full lifecycle of business software —
-              from architecture and build to modernisation and integration.
+              Ten services that cover the full lifecycle of business software —
+              from architecture and build to security, data and modernization.
             </p>
           </Reveal>
         </div>

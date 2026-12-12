@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Reveal from '@/components/Reveal';
 import type { Project } from '@/data/content';
-import { projects } from '@/data/content';
+import { projects, statusClass } from '@/data/content';
 
 interface ProjectDetailProps {
   project: Project;
@@ -59,8 +59,8 @@ function ProjectShowcase({ project }: { project: Project }) {
 }
 
 export default function ProjectDetail({ project }: ProjectDetailProps) {
-  const otherProjects = projects.filter((p) => p.slug !== project.slug);
-  const nextProject = otherProjects[0];
+  const index = projects.findIndex((p) => p.slug === project.slug);
+  const nextProject = projects[(index + 1) % projects.length];
 
   return (
     <>
@@ -82,16 +82,25 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
             </Link>
             <div className="d-flex flex-wrap align-items-center gap-3 mb-3">
               <span className="project-id">PROJECT {project.id}</span>
-              <span
-                className={`status-badge ${project.status === 'Concept' ? 'status-concept' : 'status-demo'}`}
-              >
-                {project.status} Project
+              <span className={`status-badge ${statusClass(project.status)}`}>
+                {project.status}
               </span>
             </div>
             <h1 className="display-1 mb-3" style={{ maxWidth: 820 }}>
               {project.title}
             </h1>
             <p className="project-category mb-0">{project.category}</p>
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="btn-melk btn-melk-outline mt-4"
+              >
+                Visit Live Site
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            )}
           </Reveal>
         </div>
       </section>
@@ -144,9 +153,9 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
                 <div className="card-melk mb-4">
                   <span className="detail-meta-label">Project Status</span>
                   <p className="text-secondary-melk" style={{ fontSize: '0.925rem' }}>
-                    This is a {project.status.toLowerCase()} project. It represents our
-                    engineering and design approach and is not presented as a commercial
-                    client deployment.
+                    {project.status === 'Live'
+                      ? 'Live and in use. Built and maintained by MELKORAA.'
+                      : 'In active development by MELKORAA. Features are described as planned scope, not as a finished release.'}
                   </p>
                 </div>
                 <div className="card-melk mb-4">

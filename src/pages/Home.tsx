@@ -5,6 +5,7 @@ import Reveal from '@/components/Reveal';
 import SectionHeading from '@/components/SectionHeading';
 import HeroVisual from '@/components/home/HeroVisual';
 import ProjectCard from '@/components/projects/ProjectCard';
+import { WhatsAppIcon } from '@/components/WhatsAppButton';
 import {
   services,
   whatWeBuild,
@@ -12,6 +13,7 @@ import {
   techStack,
   processSteps,
   whyPoints,
+  whatsappLink,
 } from '@/data/content';
 
 function Hero() {
@@ -33,12 +35,18 @@ function Hero() {
               </p>
               <div className="d-flex flex-wrap gap-3">
                 <Link to="/contact" className="btn-melk btn-melk-primary">
-                  Start a Project
+                  Discuss Your Project
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
-                <Link to="/portfolio" className="btn-melk btn-melk-outline">
-                  Explore Our Work
-                </Link>
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="btn-melk btn-melk-outline"
+                >
+                  <WhatsAppIcon size={18} />
+                  Chat on WhatsApp
+                </a>
               </div>
             </Reveal>
           </div>
@@ -93,7 +101,7 @@ function ServicesSection() {
           <SectionHeading
             eyebrow="Services"
             title="What We Engineer"
-            description="Six core engineering capabilities, delivered end to end — from first architecture conversation to production deployment."
+            description="Engineering capabilities delivered end to end — from the first architecture conversation to production deployment."
           />
         </Reveal>
         <div className="row g-4">
@@ -159,12 +167,12 @@ function FeaturedProjects() {
           <SectionHeading
             eyebrow="Our Work"
             title="Selected Work. Real Engineering."
-            description="Concept and demonstration projects that show how we approach design, architecture and delivery."
+            description="Products and platforms built by MELKORAA. Each one states its status plainly."
           />
         </Reveal>
         <div className="row g-4">
           {projects.map((project, index) => (
-            <div className="col-md-6 col-lg-4" key={project.slug}>
+            <div className="col-md-6" key={project.slug}>
               <Reveal delay={0.08 * index} className="h-100">
                 <ProjectCard project={project} />
               </Reveal>
@@ -299,10 +307,21 @@ function ContactCta() {
           <p className="lead-melk mb-5 mx-auto" style={{ maxWidth: 520 }}>
             Let's discuss how technology can help your business move forward.
           </p>
-          <Link to="/contact" className="btn-melk btn-melk-primary">
-            Start a Conversation
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+          <div className="d-flex flex-wrap justify-content-center gap-3">
+            <Link to="/contact" className="btn-melk btn-melk-primary">
+              Request a Quote
+              <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="btn-melk btn-melk-outline"
+            >
+              <WhatsAppIcon size={18} />
+              Chat on WhatsApp
+            </a>
+          </div>
         </Reveal>
       </div>
     </section>

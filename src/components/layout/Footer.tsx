@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Github, Linkedin, Mail } from 'lucide-react';
-import { navItems, services, contactEmail } from '@/data/content';
+import { Globe, Linkedin, Mail, Phone } from 'lucide-react';
+import { navItems, services, contactEmail, contactPhone, founder, serviceCoverage, whatsappLink } from '@/data/content';
+import { WhatsAppIcon } from '@/components/WhatsAppButton';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -48,29 +49,40 @@ export default function Footer() {
             <h3 className="footer-heading">Contact</h3>
             <ul className="footer-links list-unstyled mb-4">
               <li>
+                <a href={whatsappLink()} target="_blank" rel="noreferrer noopener">
+                  <WhatsAppIcon size={15} /> WhatsApp
+                </a>
+              </li>
+              <li>
+                <a href={contactPhone.href}>
+                  <Phone size={15} aria-hidden="true" /> {contactPhone.display}
+                </a>
+              </li>
+              <li>
                 <a href={`mailto:${contactEmail}`}>
                   <Mail size={15} aria-hidden="true" /> {contactEmail}
                 </a>
               </li>
             </ul>
+            <p className="text-secondary-melk small mb-3">Serving {serviceCoverage}.</p>
             <div className="d-flex gap-2">
               <a
-                href="https://www.linkedin.com"
+                href={founder.linkedin}
                 target="_blank"
                 rel="noreferrer noopener"
                 className="social-link"
-                aria-label="MELKORAA on LinkedIn (placeholder)"
+                aria-label={`${founder.name}, founder of MELKORAA, on LinkedIn`}
               >
                 <Linkedin size={18} aria-hidden="true" />
               </a>
               <a
-                href="https://github.com"
+                href={founder.portfolio}
                 target="_blank"
                 rel="noreferrer noopener"
                 className="social-link"
-                aria-label="MELKORAA on GitHub (placeholder)"
+                aria-label={`${founder.name}'s portfolio`}
               >
-                <Github size={18} aria-hidden="true" />
+                <Globe size={18} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -80,7 +92,10 @@ export default function Footer() {
           <small className="text-secondary-melk">
             © {year} MELKORAA. All rights reserved.
           </small>
-          <small className="text-secondary-melk">melkoraa.in</small>
+          <small className="text-secondary-melk d-flex gap-3">
+            <Link to="/privacy">Privacy Policy</Link>
+            <span>melkoraa.in</span>
+          </small>
         </div>
       </div>
     </footer>

@@ -8,6 +8,7 @@ export default function NotFound() {
       <Seo
         title="Page Not Found — MELKORAA"
         description="The page you are looking for does not exist."
+        noIndex
       />
       <section className="section d-flex align-items-center" style={{ minHeight: '80vh', paddingTop: 160 }}>
         <div className="container-melk text-center">

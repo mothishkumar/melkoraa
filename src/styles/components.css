@@ -470,3 +470,122 @@
   flex-shrink: 0;
   margin-top: 4px;
 }
+
+/* ------------------------------------------------------------------ */
+/* Lead capture: WhatsApp button, direct contact list, founder photo   */
+/* ------------------------------------------------------------------ */
+
+.whatsapp-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1040;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #08140c;
+  font-weight: 600;
+  font-size: 0.925rem;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-fab:hover,
+.whatsapp-fab:focus-visible {
+  color: #08140c;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.whatsapp-fab-label {
+  display: none;
+  padding-right: 6px;
+}
+
+@media (min-width: 992px) {
+  .whatsapp-fab {
+    padding: 12px 18px 12px 14px;
+  }
+  .whatsapp-fab-label {
+    display: inline;
+  }
+}
+
+.contact-direct li + li {
+  border-top: 1px solid var(--border);
+}
+
+.contact-direct a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.contact-direct a svg {
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.contact-direct a span {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-direct a small {
+  color: var(--text-secondary);
+}
+
+.contact-direct a:hover strong {
+  color: var(--accent-gold);
+}
+
+.form-optional {
+  color: var(--text-secondary);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.founder-photo {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  max-width: 420px;
+}
+
+.founder-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: saturate(0.92) contrast(1.03);
+}
+
+.founder-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 65%, rgba(9, 10, 12, 0.35));
+  pointer-events: none;
+}
+
+.legal-content h2 {
+  font-size: 1.25rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.legal-content p,
+.legal-content li {
+  color: var(--text-secondary);
+}
